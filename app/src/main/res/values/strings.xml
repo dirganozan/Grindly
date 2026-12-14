@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grindly</string>
+    <string name="app_tagline">RPG Habit &amp; Focus Tracker</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_quests">Quests</string>
+    <string name="nav_focus">Focus</string>
+    <string name="nav_profile">Hero</string>
+    <string name="nav_shop">Shop</string>
+
+    <!-- Default Hero, Titles & Frames -->
+    <string name="default_hero_title">Rookie Warrior</string>
+    <string name="title_shadow_monk">Shadow Monk</string>
+    <string name="title_iron_will">Iron Will</string>
+    <string name="title_code_mage">Code Archmage</string>
+    <string name="title_obsidian_lord">Obsidian Sovereign</string>
+
+    <string name="frame_default">Classic Crest</string>
+    <string name="frame_emerald">Emerald Aura</string>
+    <string name="frame_gilded">Gilded Crest</string>
+    <string name="frame_mystic_pulse">Mystic Pulse</string>
+    <string name="frame_obsidian_crown">Obsidian Crown</string>
+
+    <string name="level_short">Lv.%1$d</string>
+    <string name="xp_label">XP</string>
+    <string name="hp_label">HP</string>
+    <string name="gold_label">Gold</string>
+    <string name="streak_days">%1$d day streak</string>
+    <string name="pro_badge">PRO</string>
+    <string name="weekend_2x_xp">2x XP Weekend</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="close">Close</string>
+
+    <!-- Stat Categories -->
+    <string name="stat_str_code">STR</string>
+    <string name="stat_int_code">INT</string>
+    <string name="stat_dis_code">DIS</string>
+    <string name="stat_foc_code">FOC</string>
+    <string name="stat_str_name">Strength</string>
+    <string name="stat_int_name">Intelligence</string>
+    <string name="stat_dis_name">Discipline</string>
+    <string name="stat_foc_name">Focus</string>
+
+    <!-- Quest Difficulties & Types -->
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
+    <string name="quest_type_daily">Daily</string>
+    <string name="quest_type_one_time">One-Time</string>
+
+    <!-- Avatar Emblems -->
+    <string name="avatar_shield">Vanguard Shield</string>
+    <string name="avatar_bolt">Storm Bolt</string>
+    <string name="avatar_grimoire">Arcane Tome</string>
+    <string name="avatar_ember">Ember Flame</string>
+    <string name="avatar_compass">Focus Compass</string>
+    <string name="avatar_star">Astral Crest</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_welcome_title">Enter the Obsidian Realm</string>
+    <string name="auth_welcome_subtitle">Turn daily habits and deep focus into real RPG progression.</string>
+    <string name="auth_link_title">Link Your Hero Account</string>
+    <string name="auth_link_subtitle">Connect Firebase to back up your local hero progress to the cloud.</string>
+    <string name="auth_continue_google">Continue with Google</string>
+    <string name="auth_or_email">or continue with email</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_sign_up">Sign Up</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_email_placeholder">hero@grindly.app</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_confirm_password_label">Confirm Password</string>
+    <string name="auth_submit_sign_in">Sign In</string>
+    <string name="auth_submit_sign_up">Create Account</string>
+    <string name="auth_submit_link">Link &amp; Sync Hero</string>
+    <string name="auth_guest_button">Continue Offline as Guest</string>
+    <string name="auth_guest_caption">Start instantly on this device. You can link a cloud account anytime from Hero Profile without losing progress.</string>
+    <string name="auth_firebase_pending_banner">Offline-First mode active: add google-services.json anytime to unlock live Google &amp; Email cloud sync. Guest Mode is ready right now.</string>
+    <string name="auth_error_firebase_not_configured">Firebase is not connected yet (google-services.json missing). Continue in Offline Guest Mode for now.</string>
+    <string name="auth_error_web_client_missing">Google Sign-In requires Firebase google-services.json with a Web Client ID.</string>
+    <string name="auth_error_no_google_credential">No Google account available on this device or SHA-1 is missing in Firebase Console. Sign into a Google account in device Settings and verify SHA-1.</string>
+    <string name="auth_back">Back</string>
+    <string name="auth_toggle_password">Toggle password visibility</string>
+
+    <!-- Validation Messages -->
+    <string name="val_email_empty">Please enter your email address.</string>
+    <string name="val_email_invalid">Please enter a valid email address.</string>
+    <string name="val_password_empty">Please enter your password.</string>
+    <string name="val_password_short">Password must be at least 6 characters.</string>
+    <string name="val_password_mismatch">Passwords do not match.</string>
+    <string name="val_hero_name_empty">Enter a name for your hero.</string>
+    <string name="val_hero_name_short">Hero name must be at least 2 characters.</string>
+    <string name="val_hero_name_long">Hero name can be at most 24 characters.</string>
+
+    <!-- Hero Creation / Onboarding -->
+    <string name="onboarding_badge">HERO CREATION</string>
+    <string name="onboarding_title">Forge Your Hero</string>
+    <string name="onboarding_subtitle">Choose your identity, crest, and primary quest path.</string>
+    <string name="onboarding_hero_name_label">Hero Name</string>
+    <string name="onboarding_hero_name_placeholder">e.g. Arden, Nova, Kaan</string>
+    <string name="onboarding_avatar_section">Choose Starting Emblem</string>
+    <string name="onboarding_goal_section">Select Primary Focus Goal</string>
+    <string name="onboarding_starter_toggle_title">Add 3 starter quests</string>
+    <string name="onboarding_starter_toggle_subtitle">Seed tailored habits &amp; tasks matching your goal</string>
+    <string name="onboarding_begin_cta">Begin Your Quest</string>
+
+    <!-- Focus Goals & Starter Quests -->
+    <string name="goal_study_code_title">Study &amp; Coding</string>
+    <string name="goal_study_code_subtitle">Deep work, learning, reading, and software craft</string>
+    <string name="goal_fitness_title">Sports &amp; Health</string>
+    <string name="goal_fitness_subtitle">Strength training, daily walks, hydration, and energy</string>
+    <string name="goal_discipline_title">Discipline &amp; Routine</string>
+    <string name="goal_discipline_subtitle">Early mornings, screen limits, and unstoppable habits</string>
+
+    <string name="starter_study_1_title">Deep study or coding session (45 min)</string>
+    <string name="starter_study_1_desc">Phone away, single topic, pure focus.</string>
+    <string name="starter_study_2_title">Read 20 pages of technical or non-fiction book</string>
+    <string name="starter_study_2_desc">Build compounding knowledge daily.</string>
+    <string name="starter_study_3_title">Ship a mini project milestone</string>
+    <string name="starter_study_3_desc">Complete and verify one concrete deliverable.</string>
+
+    <string name="starter_fitness_1_title">30-minute workout or brisk walk</string>
+    <string name="starter_fitness_1_desc">Move your body and boost STR.</string>
+    <string name="starter_fitness_2_title">Drink 2L of water</string>
+    <string name="starter_fitness_2_desc">Stay hydrated throughout the day.</string>
+    <string name="starter_fitness_3_title">Plan this week\'s training schedule</string>
+    <string name="starter_fitness_3_desc">Lock in 3 realistic workout days.</string>
+
+    <string name="starter_discipline_1_title">Morning routine before checking social media</string>
+    <string name="starter_discipline_1_desc">Win the first 30 minutes of the day.</string>
+    <string name="starter_discipline_2_title">Zero doomscrolling after 22:30</string>
+    <string name="starter_discipline_2_desc">Protect sleep quality and mental clarity.</string>
+    <string name="starter_discipline_3_title">Declutter workspace and top 3 priorities</string>
+    <string name="starter_discipline_3_desc">Create a clean environment for deep focus.</string>
+
+    <!-- Tab 1: Quests Screen -->
+    <string name="filter_all">All</string>
+    <string name="filter_daily">Daily Habits</string>
+    <string name="filter_one_time">One-Time</string>
+    <string name="filter_completed">Completed</string>
+    <string name="quests_daily_slots">Daily slots: %1$d/%2$d</string>
+    <string name="quests_daily_unlimited">Daily slots: Unlimited</string>
+    <string name="quests_empty_title">No quests in this view</string>
+    <string name="quests_empty_subtitle">Tap + to forge a new habit or task and earn XP &amp; Gold.</string>
+    <string name="quests_add_fab">New Quest</string>
+    <string name="quests_sheet_title">Create New Quest</string>
+    <string name="quests_title_label">Quest Title</string>
+    <string name="quests_title_placeholder">e.g. Solve 2 algorithm problems</string>
+    <string name="quests_title_error">Please enter a quest title.</string>
+    <string name="quests_desc_label">Notes (Optional)</string>
+    <string name="quests_desc_placeholder">Add details or success criteria</string>
+    <string name="quests_type_label">Quest Type</string>
+    <string name="quests_difficulty_label">Difficulty &amp; Reward</string>
+    <string name="quests_stat_label">Attribute Category</string>
+    <string name="quests_reminder_label">Daily Reminder</string>
+    <string name="quests_reminder_none">Off</string>
+    <string name="quests_reminder_pick">Pick Time</string>
+    <string name="quests_create_cta">Add Quest</string>
+    <string name="quests_delete_title">Delete Quest?</string>
+    <string name="quests_delete_body">Are you sure you want to remove \"%1$s\"?</string>
+    <string name="quests_reward_toast">+%1$d XP · +%2$d Gold · +%3$d %4$s</string>
+    <string name="quests_reverted_toast">Quest unmarked and reward reverted.</string>
+
+    <!-- Level Up & Pro Modals -->
+    <string name="level_up_badge">LEVEL UP!</string>
+    <string name="level_up_title">You reached Level %1$d</string>
+    <string name="level_up_subtitle">Your discipline paid off. +%2$d HP restored!</string>
+    <string name="level_up_continue">Keep Grinding</string>
+
+    <string name="pro_dialog_badge">GRINDLY PRO</string>
+    <string name="pro_dialog_limit_title">Free Daily Habit Limit Reached</string>
+    <string name="pro_dialog_limit_subtitle">Free heroes can track up to 5 active Daily Habits at once. Upgrade to Grindly Pro for unlimited habits and RPG boosts.</string>
+    <string name="pro_dialog_unlock_title">Unlock Grindly Pro</string>
+    <string name="pro_dialog_unlock_subtitle">Level up faster with unlimited habits, animated frames, advanced analytics, and 2x XP weekends.</string>
+    <string name="pro_perk_1">Unlimited Daily Habits (Free limit: 5)</string>
+    <string name="pro_perk_2">Exclusive Dark Themes &amp; Animated Avatar Frames</string>
+    <string name="pro_perk_3">Advanced Weekly &amp; Monthly RPG Analytics Reports</string>
+    <string name="pro_perk_4">Weekend 2x XP Boost &amp; Multi-Device Cloud Sync</string>
+    <string name="pro_dialog_cta">View Grindly Pro</string>
+
+    <!-- Tab 2: Focus Arena -->
+    <string name="focus_title">Focus Arena</string>
+    <string name="focus_subtitle">Deep work earns XP, Gold, and FOC attribute points</string>
+    <string name="focus_lock_badge">Focus Lock Active</string>
+    <string name="focus_ready_status">Ready to Focus</string>
+    <string name="focus_running_status">Deep Focus in Progress</string>
+    <string name="focus_paused_status">Paused</string>
+    <string name="focus_reward_preview_title">Completion Reward</string>
+    <string name="focus_start_cta">Start Focus Session</string>
+    <string name="focus_pause_cta">Pause</string>
+    <string name="focus_resume_cta">Resume</string>
+    <string name="focus_give_up_cta">Give Up</string>
+    <string name="focus_lock_dialog_title">Abandon Focus Session?</string>
+    <string name="focus_lock_dialog_body">Focus Lock is active. Leaving now will forfeit +%1$d XP, +%2$d Gold, and +%3$d FOC from this session.</string>
+    <string name="focus_lock_stay">Stay Focused</string>
+    <string name="focus_lock_forfeit">Forfeit &amp; Exit</string>
+    <string name="focus_complete_title">Focus Session Complete!</string>
+    <string name="focus_complete_body">You stayed locked in for %1$d minutes and earned +%2$d XP, +%3$d Gold, and +%4$d FOC.</string>
+    <string name="focus_total_time">Total Focus Time: %1$d min</string>
+    <string name="focus_recent_title">Recent Sessions</string>
+    <string name="focus_recent_empty">No completed focus sessions yet. Pick a timer and start your first run.</string>
+    <string name="focus_session_row">%1$d min session</string>
+
+    <!-- Tab 3: Hero Profile & Analytics -->
+    <string name="profile_title">Hero Profile</string>
+    <string name="profile_stats_title">Attribute Distribution</string>
+    <string name="profile_heatmap_title">30-Day Consistency Heatmap</string>
+    <string name="profile_heatmap_active_days">%1$d active days in the last 30 days</string>
+    <string name="profile_heatmap_less">Less</string>
+    <string name="profile_heatmap_more">More</string>
+    <string name="profile_analytics_title">RPG Analytics Report</string>
+    <string name="profile_analytics_7d">Last 7 Days</string>
+    <string name="profile_analytics_30d">Last 30 Days</string>
+    <string name="profile_analytics_quests">Quests</string>
+    <string name="profile_analytics_focus_min">Focus min</string>
+    <string name="profile_analytics_xp">XP Earned</string>
+    <string name="profile_analytics_pro_lock">Unlock full 30-day RPG breakdowns with Grindly Pro</string>
+    <string name="profile_cosmetics_title">Equipped Cosmetics</string>
+    <string name="profile_titles_label">Unlocked Titles</string>
+    <string name="profile_frames_label">Unlocked Avatar Frames</string>
+    <string name="profile_account_title">Account &amp; Cloud Sync</string>
+    <string name="profile_guest_status">Offline Guest Mode (Local Room DB)</string>
+    <string name="profile_cloud_status">Connected: %1$s</string>
+    <string name="profile_last_sync">Last cloud sync: %1$s</string>
+    <string name="profile_never_synced">Not synced to cloud yet</string>
+    <string name="profile_link_cta">Link Account (Keep Progress)</string>
+    <string name="profile_sync_cta">Sync to Cloud Now</string>
+    <string name="profile_sync_success">Cloud sync completed successfully.</string>
+    <string name="profile_sync_unavailable">Firebase is not configured yet (add google-services.json to enable cloud sync).</string>
+    <string name="profile_sign_out_cta">Sign Out</string>
+    <string name="profile_sign_out_confirm_title">Sign Out?</string>
+    <string name="profile_sign_out_confirm_body">You will return to the sign-in screen. Local data remains stored on this device.</string>
+    <string name="profile_delete_account_cta">Delete Account &amp; Data Permanently</string>
+    <string name="profile_delete_confirm_title">Delete Account &amp; All Data?</string>
+    <string name="profile_delete_confirm_body">This permanently removes your hero, quests, focus history, and cloud backup. This action cannot be undone.</string>
+    <string name="profile_delete_confirm_cta">Delete Permanently</string>
+    <string name="profile_delete_reauth_required">For security, please sign out and sign in again before deleting your cloud account.</string>
+    <string name="profile_best_streak">Best: %1$d d</string>
+    <string name="profile_shields_held">%1$d shields</string>
+
+    <!-- Tab 4: Shop & Grindly Pro -->
+    <string name="shop_title">Gold Tavern</string>
+    <string name="shop_subtitle">Spend earned Gold on potions, shields, titles &amp; frames</string>
+    <string name="shop_section_consumables">Tavern Supplies</string>
+    <string name="shop_section_titles">Unlockable Titles</string>
+    <string name="shop_section_frames">Avatar Frames</string>
+    <string name="shop_buy_cta">%1$d Gold</string>
+    <string name="shop_owned">Owned</string>
+    <string name="shop_equipped">Equipped</string>
+    <string name="shop_equip">Equip</string>
+    <string name="shop_pro_only">PRO</string>
+
+    <string name="shop_item_potion_hp_name">Health Potion (+30 HP)</string>
+    <string name="shop_item_potion_hp_desc">Restores 30 HP immediately up to your maximum health.</string>
+    <string name="shop_item_streak_shield_name">Streak Shield</string>
+    <string name="shop_item_streak_shield_desc">Automatically protects your streak if you miss 1 day.</string>
+    <string name="shop_item_title_shadow_monk_desc">Awarded to heroes of calm, relentless daily execution.</string>
+    <string name="shop_item_title_iron_will_desc">Forged by unbroken focus and iron discipline.</string>
+    <string name="shop_item_title_code_mage_desc">Master of deep work, craft, and intellect.</string>
+    <string name="shop_item_title_obsidian_lord_desc">Mythic Grindly Pro title for sovereign consistency.</string>
+    <string name="shop_item_frame_emerald_desc">Crisp emerald sage border around your hero crest.</string>
+    <string name="shop_item_frame_gilded_desc">Warm amber gold border for veteran adventurers.</string>
+    <string name="shop_item_frame_mystic_pulse_desc">Animated mystic indigo pulse frame (Grindly Pro).</string>
+    <string name="shop_item_frame_obsidian_crown_desc">Animated royal gold &amp; indigo aura frame (Grindly Pro).</string>
+
+    <string name="shop_msg_purchased">Purchased %1$s!</string>
+    <string name="shop_msg_insufficient_gold">Not enough Gold! Complete quests or focus sessions to earn more.</string>
+    <string name="shop_msg_full_hp">Your HP is already full (100/100).</string>
+    <string name="shop_msg_already_owned">You already own this item.</string>
+    <string name="shop_msg_pro_required">This item requires Grindly Pro.</string>
+    <string name="shop_msg_equipped">Equipped %1$s!</string>
+
+    <string name="shop_pro_card_title">Grindly Pro</string>
+    <string name="shop_pro_card_subtitle">Supercharge your RPG habit journey</string>
+    <string name="shop_pro_active_banner">Grindly Pro is Active on your Hero</string>
+    <string name="shop_pro_monthly_title">Monthly</string>
+    <string name="shop_pro_monthly_price">$4.99 / mo</string>
+    <string name="shop_pro_yearly_title">Yearly</string>
+    <string name="shop_pro_yearly_price">$39.99 / yr</string>
+    <string name="shop_pro_save_badge">SAVE 33%</string>
+    <string name="shop_pro_subscribe_cta">Continue with Grindly Pro</string>
+    <string name="shop_pro_restore_cta">Restore Purchases</string>
+    <string name="shop_pro_test_badge">SANDBOX</string>
+    <string name="shop_pro_test_switch_free">Test Mode: Switch Back to Free</string>
+    <string name="shop_pro_msg_activated">Grindly Pro activated! Unlimited habits, animated frames, 30-day reports &amp; 2x XP weekends unlocked.</string>
+    <string name="shop_pro_msg_restored">Grindly Pro subscription restored!</string>
+    <string name="shop_pro_msg_restore_empty">No active Grindly Pro subscription found to restore.</string>
+    <string name="shop_pro_msg_deactivated">Test Pro deactivated. Switched back to Free tier.</string>
+
+    <!-- Notifications & WorkManager -->
+    <string name="notif_channel_midnight_name">Daily RPG Summary</string>
+    <string name="notif_channel_midnight_desc">Midnight habit reset, HP damage, and Streak Shield alerts</string>
+    <string name="notif_channel_reminder_name">Quest Reminders</string>
+    <string name="notif_channel_reminder_desc">Scheduled daily notifications for your habits and tasks</string>
+    <string name="notif_midnight_damage_title">Midnight Reset: -%1$d HP</string>
+    <string name="notif_midnight_damage_body">You missed %1$d daily habit(s) yesterday (-%2$d HP). Remaining HP: %3$d. Fresh quests await today!</string>
+    <string name="notif_midnight_ko_title">Hero Knocked Out — Revived at 50 HP</string>
+    <string name="notif_midnight_ko_body">Your HP dropped to 0. Level %1$d was safely kept, XP reset to 0, and HP restored to 50. Rise again today!</string>
+    <string name="notif_midnight_shield_title">Streak Shield Activated!</string>
+    <string name="notif_midnight_shield_body">A Streak Shield protected your %1$d-day streak from breaking yesterday.</string>
+    <string name="notif_reminder_title">Grindly Quest Reminder</string>
+    <string name="notif_reminder_daily_body">Protect your HP! Complete today\'s daily habit: %1$s</string>
+    <string name="notif_reminder_onetime_body">Ready to earn XP &amp; Gold? Complete: %1$s</string>
+
+    <!-- Legacy showcase strings retained for preview file -->
+    <string name="showcase_header_badge">MIDNIGHT OBSIDIAN RPG</string>
+    <string name="showcase_hero_sample_name">Arden the Coder</string>
+    <string name="showcase_interactive_title">Interactive Theme Preview</string>
+    <string name="showcase_interactive_subtitle">Low-glare slate surfaces, tabular counters &amp; spring progress bars</string>
+    <string name="showcase_gain_xp">+30 XP</string>
+    <string name="showcase_take_damage">-15 HP</string>
+    <string name="showcase_heal_potion">Heal +30 HP</string>
+    <string name="showcase_stats_section">Character Attributes</string>
+    <string name="showcase_badges_section">Difficulty &amp; Rewards</string>
+    <string name="showcase_timer_section">Tabular Numerals (tnum)</string>
+    <string name="showcase_firebase_connected">Firebase Connected</string>
+    <string name="showcase_firebase_offline">Offline / Guest Ready</string>
+</resources>

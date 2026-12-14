@@ -1,0 +1,451 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Grindly (Offline-First RPG Productivity App)
+// ===============================================================
+//
+// This security rules file assumes the following data structures
+// synced via FirestoreSyncService (using SetOptions.merge() in
+// atomic write batches, collection/document reads on restore, and
+// chunked owner batch deletes in deleteUserData):
+//
+// Collection: users
+// Document ID: {uid} (Firebase Auth UID; never 'local_guest')
+// Fields (25 total):
+//   - uid: string (required, immutable, == {uid} == request.auth.uid, 1..128 chars, != 'local_guest')
+//   - heroName: string (required, 0..64 chars)
+//   - email: string | null (optional/nullable, valid email format, <= 254 chars) [PII — owner-only]
+//   - avatarId: int (required, 0..100)
+//   - selectedTitle: string (required, 1..64 chars)
+//   - selectedFrameId: string (required, 1..64 chars)
+//   - unlockedItemIds: string | null (optional/nullable, <= 1024 chars, ^[a-z0-9_,]*$, comma-separated cosmetic IDs)
+//   - focusGoal: string (required, 0..64 chars)
+//   - level: int (required, 1..10000)
+//   - currentXp: int (required, 0..1000000000)
+//   - currentHp: int (required, 0..maxHp)
+//   - maxHp: int (required, 1..10000)
+//   - gold: int (required, 0..1000000000)
+//   - strPoints: int (required, 0..100000000)
+//   - intPoints: int (required, 0..100000000)
+//   - disPoints: int (required, 0..100000000)
+//   - focPoints: int (required, 0..100000000)
+//   - currentStreak: int (required, 0..100000)
+//   - bestStreak: int (required, currentStreak..100000)
+//   - streakShieldCount: int (required, 0..10000)
+//   - isPro: bool (required; client-synced for offline-first prototype — see hardening note below)
+//   - isOnboardingComplete: bool (required)
+//   - lastActivityDate: string | null (optional/nullable, YYYY-MM-DD)
+//   - lastResetDate: string | null (optional/nullable, YYYY-MM-DD)
+//   - lastSyncTimestamp: int (required, epoch millis 0..9999999999999)
+//
+// Subcollection: users/{uid}/quests
+// Document ID: {questId} (UUID string, 1..128 chars)
+// Fields (12 total):
+//   - id: string (required, immutable, == {questId}, 1..128 chars)
+//   - userId: string (required, immutable, == {uid} == request.auth.uid)
+//   - title: string (required, 1..200 chars)
+//   - description: string | null (optional/nullable, <= 1000 chars)
+//   - type: string (required, enum: 'DAILY' | 'ONE_TIME')
+//   - difficulty: string (required, enum: 'EASY' | 'MEDIUM' | 'HARD')
+//   - statCategory: string (required, enum: 'STR' | 'INT' | 'DIS' | 'FOC')
+//   - isCompletedToday: bool (required)
+//   - streakCount: int (required, 0..100000)
+//   - reminderTime: string | null (optional/nullable, HH:mm 24-hour format)
+//   - createdAt: int (required, immutable, epoch millis 0..9999999999999)
+//   - completedAt: int | null (optional/nullable, epoch millis 0..9999999999999)
+//
+// Subcollection: users/{uid}/focus_sessions
+// Document ID: {sessionId} (UUID string, 1..128 chars)
+// Fields (6 total):
+//   - id: string (required, immutable, == {sessionId}, 1..128 chars)
+//   - userId: string (required, immutable, == {uid} == request.auth.uid)
+//   - durationMinutes: int (required, 1..1440)
+//   - xpEarned: int (required, 0..100000)
+//   - goldEarned: int (required, 0..100000)
+//   - completedAt: int (required, immutable, epoch millis 0..9999999999999)
+//
+// Subcollection: users/{uid}/daily_activities
+// Document ID: {dateIso} (ISO local date YYYY-MM-DD)
+// Fields (6 total):
+//   - userId: string (required, immutable, == {uid} == request.auth.uid)
+//   - dateIso: string (required, immutable, == {dateIso}, YYYY-MM-DD)
+//   - questsCompleted: int (required, 0..10000)
+//   - focusMinutes: int (required, 0..2880)
+//   - xpEarned: int (required, 0..10000000)
+//   - goldEarned: int (required, 0..10000000)
+//
+// Hardening Note:
+//   - Because Grindly is offline-first and pushes full profile snapshots from
+//     Room via SetOptions.merge(), `isPro` and RPG stats are client-writable
+//     for the authenticated owner. Before broad production release, consider
+//     verifying Google Play Billing entitlements server-side (Cloud Functions)
+//     and locking `isPro` to server-only writes or Firebase Auth custom claims.
+//   - Subcollection rules intentionally avoid parent `existsAfter()` lookups so
+//     multi-document snapshot batches (>20 docs) do not hit Firestore's per-batch
+//     document access limit while remaining strictly isolated under `users/{uid}`.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Default Deny — block all reads and writes unless explicitly matched
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() &&
+             request.auth.uid == uid &&
+             uid != 'local_guest';
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isIntInRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isValidTimestampMillis(val) {
+      return val is int && val >= 0 && val <= 9999999999999;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() >= 3 &&
+             email.size() <= 254 &&
+             email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    function isValidIsoDate(dateStr) {
+      return dateStr is string &&
+             dateStr.size() == 10 &&
+             dateStr.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
+    }
+
+    function isValidReminderTime(timeStr) {
+      return timeStr is string &&
+             timeStr.size() == 5 &&
+             timeStr.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+             data[field] == null ||
+             (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalEmail(data, field) {
+      return !(field in data) ||
+             data[field] == null ||
+             isValidEmail(data[field]);
+    }
+
+    function isValidOptionalIsoDate(data, field) {
+      return !(field in data) ||
+             data[field] == null ||
+             isValidIsoDate(data[field]);
+    }
+
+    function isValidOptionalReminderTime(data, field) {
+      return !(field in data) ||
+             data[field] == null ||
+             isValidReminderTime(data[field]);
+    }
+
+    function isValidOptionalTimestampMillis(data, field) {
+      return !(field in data) ||
+             data[field] == null ||
+             isValidTimestampMillis(data[field]);
+    }
+
+    function isValidOptionalUnlockedItemIds(data, field) {
+      return !(field in data) ||
+             data[field] == null ||
+             (data[field] is string &&
+              data[field].size() <= 1024 &&
+              data[field].matches('^[a-z0-9_,]*$'));
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidUserProfile(data, uid) {
+      let allowedFields = [
+        'uid',
+        'heroName',
+        'email',
+        'avatarId',
+        'selectedTitle',
+        'selectedFrameId',
+        'unlockedItemIds',
+        'focusGoal',
+        'level',
+        'currentXp',
+        'currentHp',
+        'maxHp',
+        'gold',
+        'strPoints',
+        'intPoints',
+        'disPoints',
+        'focPoints',
+        'currentStreak',
+        'bestStreak',
+        'streakShieldCount',
+        'isPro',
+        'isOnboardingComplete',
+        'lastActivityDate',
+        'lastResetDate',
+        'lastSyncTimestamp'
+      ];
+      let requiredFields = [
+        'uid',
+        'heroName',
+        'avatarId',
+        'selectedTitle',
+        'selectedFrameId',
+        'focusGoal',
+        'level',
+        'currentXp',
+        'currentHp',
+        'maxHp',
+        'gold',
+        'strPoints',
+        'intPoints',
+        'disPoints',
+        'focPoints',
+        'currentStreak',
+        'bestStreak',
+        'streakShieldCount',
+        'isPro',
+        'isOnboardingComplete',
+        'lastSyncTimestamp'
+      ];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(requiredFields) &&
+             data.uid is string &&
+             data.uid == uid &&
+             data.uid == request.auth.uid &&
+             data.uid != 'local_guest' &&
+             data.uid.size() >= 1 &&
+             data.uid.size() <= 128 &&
+             data.heroName is string &&
+             data.heroName.size() <= 64 &&
+             isValidOptionalEmail(data, 'email') &&
+             isIntInRange(data.avatarId, 0, 100) &&
+             data.selectedTitle is string &&
+             data.selectedTitle.size() >= 1 &&
+             data.selectedTitle.size() <= 64 &&
+             data.selectedFrameId is string &&
+             data.selectedFrameId.size() >= 1 &&
+             data.selectedFrameId.size() <= 64 &&
+             isValidOptionalUnlockedItemIds(data, 'unlockedItemIds') &&
+             data.focusGoal is string &&
+             data.focusGoal.size() <= 64 &&
+             isIntInRange(data.level, 1, 10000) &&
+             isIntInRange(data.currentXp, 0, 1000000000) &&
+             isIntInRange(data.maxHp, 1, 10000) &&
+             isIntInRange(data.currentHp, 0, data.maxHp) &&
+             isIntInRange(data.gold, 0, 1000000000) &&
+             isIntInRange(data.strPoints, 0, 100000000) &&
+             isIntInRange(data.intPoints, 0, 100000000) &&
+             isIntInRange(data.disPoints, 0, 100000000) &&
+             isIntInRange(data.focPoints, 0, 100000000) &&
+             isIntInRange(data.currentStreak, 0, 100000) &&
+             isIntInRange(data.bestStreak, data.currentStreak, 100000) &&
+             isIntInRange(data.streakShieldCount, 0, 10000) &&
+             data.isPro is bool &&
+             data.isOnboardingComplete is bool &&
+             isValidOptionalIsoDate(data, 'lastActivityDate') &&
+             isValidOptionalIsoDate(data, 'lastResetDate') &&
+             isValidTimestampMillis(data.lastSyncTimestamp);
+    }
+
+    function isValidQuest(data, uid, questId) {
+      let allowedFields = [
+        'id',
+        'userId',
+        'title',
+        'description',
+        'type',
+        'difficulty',
+        'statCategory',
+        'isCompletedToday',
+        'streakCount',
+        'reminderTime',
+        'createdAt',
+        'completedAt'
+      ];
+      let requiredFields = [
+        'id',
+        'userId',
+        'title',
+        'type',
+        'difficulty',
+        'statCategory',
+        'isCompletedToday',
+        'streakCount',
+        'createdAt'
+      ];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(requiredFields) &&
+             data.id is string &&
+             data.id == questId &&
+             data.id.size() >= 1 &&
+             data.id.size() <= 128 &&
+             data.userId is string &&
+             data.userId == uid &&
+             data.userId == request.auth.uid &&
+             data.userId != 'local_guest' &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 200 &&
+             isValidOptionalString(data, 'description', 1000) &&
+             data.type is string &&
+             data.type in ['DAILY', 'ONE_TIME'] &&
+             data.difficulty is string &&
+             data.difficulty in ['EASY', 'MEDIUM', 'HARD'] &&
+             data.statCategory is string &&
+             data.statCategory in ['STR', 'INT', 'DIS', 'FOC'] &&
+             data.isCompletedToday is bool &&
+             isIntInRange(data.streakCount, 0, 100000) &&
+             isValidOptionalReminderTime(data, 'reminderTime') &&
+             isValidTimestampMillis(data.createdAt) &&
+             isValidOptionalTimestampMillis(data, 'completedAt');
+    }
+
+    function isValidFocusSession(data, uid, sessionId) {
+      let allowedFields = [
+        'id',
+        'userId',
+        'durationMinutes',
+        'xpEarned',
+        'goldEarned',
+        'completedAt'
+      ];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             data.id is string &&
+             data.id == sessionId &&
+             data.id.size() >= 1 &&
+             data.id.size() <= 128 &&
+             data.userId is string &&
+             data.userId == uid &&
+             data.userId == request.auth.uid &&
+             data.userId != 'local_guest' &&
+             isIntInRange(data.durationMinutes, 1, 1440) &&
+             isIntInRange(data.xpEarned, 0, 100000) &&
+             isIntInRange(data.goldEarned, 0, 100000) &&
+             isValidTimestampMillis(data.completedAt);
+    }
+
+    function isValidDailyActivity(data, uid, dateIso) {
+      let allowedFields = [
+        'userId',
+        'dateIso',
+        'questsCompleted',
+        'focusMinutes',
+        'xpEarned',
+        'goldEarned'
+      ];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             data.userId is string &&
+             data.userId == uid &&
+             data.userId == request.auth.uid &&
+             data.userId != 'local_guest' &&
+             data.dateIso is string &&
+             data.dateIso == dateIso &&
+             isValidIsoDate(data.dateIso) &&
+             isIntInRange(data.questsCompleted, 0, 10000) &&
+             isIntInRange(data.focusMinutes, 0, 2880) &&
+             isIntInRange(data.xpEarned, 0, 10000000) &&
+             isIntInRange(data.goldEarned, 0, 10000000);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // User profile document (contains PII such as email — strictly owner-only)
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) &&
+                       uidUnchanged() &&
+                       isValidUserProfile(request.resource.data, uid);
+      allow update: if isOwner(uid) &&
+                       uidNotModified() &&
+                       areImmutableFieldsUnchanged(['uid']) &&
+                       isValidUserProfile(request.resource.data, uid);
+      allow delete: if isOwner(uid);
+
+      // User's RPG quests (DAILY and ONE_TIME)
+      match /quests/{questId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) &&
+                         isValidQuest(request.resource.data, uid, questId);
+        allow update: if isOwner(uid) &&
+                         areImmutableFieldsUnchanged(['id', 'userId', 'createdAt']) &&
+                         isValidQuest(request.resource.data, uid, questId);
+        allow delete: if isOwner(uid);
+      }
+
+      // User's completed Pomodoro / focus arena sessions
+      match /focus_sessions/{sessionId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) &&
+                         isValidFocusSession(request.resource.data, uid, sessionId);
+        allow update: if isOwner(uid) &&
+                         areImmutableFieldsUnchanged(['id', 'userId', 'completedAt']) &&
+                         isValidFocusSession(request.resource.data, uid, sessionId);
+        allow delete: if isOwner(uid);
+      }
+
+      // User's daily aggregate activity heatmap logs
+      match /daily_activities/{dateIso} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) &&
+                         isValidDailyActivity(request.resource.data, uid, dateIso);
+        allow update: if isOwner(uid) &&
+                         areImmutableFieldsUnchanged(['userId', 'dateIso']) &&
+                         isValidDailyActivity(request.resource.data, uid, dateIso);
+        allow delete: if isOwner(uid);
+      }
+    }
+  }
+}

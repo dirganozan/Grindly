@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grindly</string>
+    <string name="app_tagline">RPG Alışkanlık ve Odaklanma</string>
+
+    <!-- Navigasyon Sekmeleri -->
+    <string name="nav_quests">Görevler</string>
+    <string name="nav_focus">Odak</string>
+    <string name="nav_profile">Kahraman</string>
+    <string name="nav_shop">Mağaza</string>
+
+    <!-- Varsayılan Kahraman, Unvanlar ve Çerçeveler -->
+    <string name="default_hero_title">Çaylak Savaşçı</string>
+    <string name="title_shadow_monk">Gölge Keşişi</string>
+    <string name="title_iron_will">Demir İrade</string>
+    <string name="title_code_mage">Kod Büyücüsü</string>
+    <string name="title_obsidian_lord">Obsidyen Hükümdarı</string>
+
+    <string name="frame_default">Klasik Arma</string>
+    <string name="frame_emerald">Zümrüt Hale</string>
+    <string name="frame_gilded">Altın Arma</string>
+    <string name="frame_mystic_pulse">Mistik Nabız</string>
+    <string name="frame_obsidian_crown">Obsidyen Tacı</string>
+
+    <string name="level_short">Sv.%1$d</string>
+    <string name="xp_label">XP</string>
+    <string name="hp_label">HP</string>
+    <string name="gold_label">Altın</string>
+    <string name="streak_days">%1$d günlük seri</string>
+    <string name="pro_badge">PRO</string>
+    <string name="weekend_2x_xp">Hafta Sonu 2x XP</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="confirm">Onayla</string>
+    <string name="delete">Sil</string>
+    <string name="save">Kaydet</string>
+    <string name="close">Kapat</string>
+
+    <!-- Karakter Özellikleri -->
+    <string name="stat_str_code">STR</string>
+    <string name="stat_int_code">INT</string>
+    <string name="stat_dis_code">DIS</string>
+    <string name="stat_foc_code">FOC</string>
+    <string name="stat_str_name">Güç</string>
+    <string name="stat_int_name">Zeka</string>
+    <string name="stat_dis_name">Disiplin</string>
+    <string name="stat_foc_name">Odak</string>
+
+    <!-- Görev Zorlukları ve Türleri -->
+    <string name="difficulty_easy">Kolay</string>
+    <string name="difficulty_medium">Orta</string>
+    <string name="difficulty_hard">Zor</string>
+    <string name="quest_type_daily">Günlük</string>
+    <string name="quest_type_one_time">Tek Seferlik</string>
+
+    <!-- Avatar Amblemleri -->
+    <string name="avatar_shield">Öncü Kalkanı</string>
+    <string name="avatar_bolt">Fırtına Şimşeği</string>
+    <string name="avatar_grimoire">Bilgelik Kitabı</string>
+    <string name="avatar_ember">Kor Alevi</string>
+    <string name="avatar_compass">Odak Pusulası</string>
+    <string name="avatar_star">Yıldız Arması</string>
+
+    <!-- Kimlik Doğrulama Ekranı -->
+    <string name="auth_welcome_title">Obsidyen Diyarına Gir</string>
+    <string name="auth_welcome_subtitle">Günlük alışkanlıklarını ve derin odak seanslarını gerçek RPG gelişimine dönüştür.</string>
+    <string name="auth_link_title">Kahraman Hesabını Bağla</string>
+    <string name="auth_link_subtitle">Yerel ilerlemeni kaybetmeden bulut yedekleme için Firebase hesabı bağla.</string>
+    <string name="auth_continue_google">Google ile Devam Et</string>
+    <string name="auth_or_email">veya e-posta ile devam et</string>
+    <string name="auth_tab_sign_in">Giriş Yap</string>
+    <string name="auth_tab_sign_up">Kayıt Ol</string>
+    <string name="auth_email_label">E-posta</string>
+    <string name="auth_email_placeholder">kahraman@grindly.app</string>
+    <string name="auth_password_label">Şifre</string>
+    <string name="auth_confirm_password_label">Şifre Tekrar</string>
+    <string name="auth_submit_sign_in">Giriş Yap</string>
+    <string name="auth_submit_sign_up">Hesap Oluştur</string>
+    <string name="auth_submit_link">Hesabı Bağla ve Yedekle</string>
+    <string name="auth_guest_button">Misafir Olarak Çevrimdışı Devam Et</string>
+    <string name="auth_guest_caption">Bu cihazda hemen başla. Daha sonra Profil ekranından yerel ilerlemeni kaybetmeden hesap bağlayabilirsin.</string>
+    <string name="auth_firebase_pending_banner">Çevrimdışı Öncelikli mod aktif: google-services.json eklendiğinde Google ve E-posta bulut senkronizasyonu otomatik açılır. Misafir Modu şu an tamamen hazır.</string>
+    <string name="auth_error_firebase_not_configured">Firebase henüz bağlı değil (google-services.json eksik). Şimdilik Misafir Modu ile devam edebilirsin.</string>
+    <string name="auth_error_web_client_missing">Google ile Giriş için Web Client ID içeren Firebase google-services.json dosyası gerekir.</string>
+    <string name="auth_error_no_google_credential">Bu cihazda/emülatörde aktif Google hesabı yok veya Firebase SHA-1 eksik. Cihaz Ayarları → Hesaplar bölümünden Google hesabı ekleyip Firebase SHA-1 kaydını kontrol et.</string>
+    <string name="auth_back">Geri</string>
+    <string name="auth_toggle_password">Şifre görünürlüğünü değiştir</string>
+
+    <!-- Doğrulama Mesajları -->
+    <string name="val_email_empty">Lütfen e-posta adresini gir.</string>
+    <string name="val_email_invalid">Lütfen geçerli bir e-posta adresi gir.</string>
+    <string name="val_password_empty">Lütfen şifreni gir.</string>
+    <string name="val_password_short">Şifre en az 6 karakter olmalıdır.</string>
+    <string name="val_password_mismatch">Şifreler eşleşmiyor.</string>
+    <string name="val_hero_name_empty">Kahramanına bir isim ver.</string>
+    <string name="val_hero_name_short">Kahraman adı en az 2 karakter olmalıdır.</string>
+    <string name="val_hero_name_long">Kahraman adı en fazla 24 karakter olabilir.</string>
+
+    <!-- Kahraman Oluşturma / Onboarding -->
+    <string name="onboarding_badge">KAHRAMAN OLUŞTURMA</string>
+    <string name="onboarding_title">Kahramanını Şekillendir</string>
+    <string name="onboarding_subtitle">Adını, başlangıç amblemini ve ana odak yolunu seç.</string>
+    <string name="onboarding_hero_name_label">Kahraman Adı</string>
+    <string name="onboarding_hero_name_placeholder">ör. Kaan, Arden, Nova</string>
+    <string name="onboarding_avatar_section">Başlangıç Avatar Amblemi</string>
+    <string name="onboarding_goal_section">Ana Odak Hedefini Seç</string>
+    <string name="onboarding_starter_toggle_title">3 başlangıç görevi ekle</string>
+    <string name="onboarding_starter_toggle_subtitle">Seçtiğin hedefe uygun başlangıç alışkanlıkları oluştur</string>
+    <string name="onboarding_begin_cta">Maceraya Başla</string>
+
+    <!-- Odak Hedefleri ve Başlangıç Görevleri -->
+    <string name="goal_study_code_title">Ders &amp; Yazılım</string>
+    <string name="goal_study_code_subtitle">Derin çalışma, kodlama, kitap okuma ve yeni beceriler</string>
+    <string name="goal_fitness_title">Spor &amp; Sağlık</string>
+    <string name="goal_fitness_subtitle">Antrenman, günlük yürüyüş, su takibi ve fiziksel güç</string>
+    <string name="goal_discipline_title">Disiplin &amp; Rutin</string>
+    <string name="goal_discipline_subtitle">Erken kalkma, ekran süresi sınırı ve düzenli alışkanlıklar</string>
+
+    <string name="starter_study_1_title">45 dk derin ders veya kodlama seansı</string>
+    <string name="starter_study_1_desc">Telefonu uzaklaştır, tek konuya odaklan.</string>
+    <string name="starter_study_2_title">20 sayfa teknik veya kişisel gelişim kitabı oku</string>
+    <string name="starter_study_2_desc">Her gün biriken bilgi gücü oluştur.</string>
+    <string name="starter_study_3_title">Küçük bir proje aşamasını tamamla</string>
+    <string name="starter_study_3_desc">Somut bir çıktıyı bitirip doğrula.</string>
+
+    <string name="starter_fitness_1_title">30 dk antrenman veya tempolu yürüyüş</string>
+    <string name="starter_fitness_1_desc">Bedenini harekete geçir ve STR kazan.</string>
+    <string name="starter_fitness_2_title">2 litre su iç</string>
+    <string name="starter_fitness_2_desc">Gün boyu enerjini ve odağını koru.</string>
+    <string name="starter_fitness_3_title">Bu haftanın antrenman programını planla</string>
+    <string name="starter_fitness_3_desc">Gerçekçi 3 spor gününü takvime sabitle.</string>
+
+    <string name="starter_discipline_1_title">Sosyal medyaya bakmadan sabah rutinini tamamla</string>
+    <string name="starter_discipline_1_desc">Günün ilk 30 dakikasını kontrol altına al.</string>
+    <string name="starter_discipline_2_title">22:30 sonrası ekranı bırak</string>
+    <string name="starter_discipline_2_desc">Uyku kaliteni ve zihinsel berraklığını koru.</string>
+    <string name="starter_discipline_3_title">Çalışma masanı düzenle ve ilk 3 önceliği yaz</string>
+    <string name="starter_discipline_3_desc">Derin odak için temiz bir ortam hazırla.</string>
+
+    <!-- Sekme 1: Görevler Ekranı -->
+    <string name="filter_all">Tümü</string>
+    <string name="filter_daily">Günlük Alışkanlıklar</string>
+    <string name="filter_one_time">Tek Seferlik</string>
+    <string name="filter_completed">Tamamlananlar</string>
+    <string name="quests_daily_slots">Günlük hak: %1$d/%2$d</string>
+    <string name="quests_daily_unlimited">Günlük hak: Sınırsız</string>
+    <string name="quests_empty_title">Bu filtrede görev yok</string>
+    <string name="quests_empty_subtitle">Yeni bir alışkanlık veya görev ekleyip XP &amp; Altın kazanmak için + butonuna dokun.</string>
+    <string name="quests_add_fab">Yeni Görev</string>
+    <string name="quests_sheet_title">Yeni Görev Oluştur</string>
+    <string name="quests_title_label">Görev Başlığı</string>
+    <string name="quests_title_placeholder">ör. 2 algoritma sorusu çöz</string>
+    <string name="quests_title_error">Lütfen bir görev başlığı gir.</string>
+    <string name="quests_desc_label">Açıklama (İsteğe Bağlı)</string>
+    <string name="quests_desc_placeholder">Detay veya başarı kriteri ekle</string>
+    <string name="quests_type_label">Görev Türü</string>
+    <string name="quests_difficulty_label">Zorluk ve Ödül</string>
+    <string name="quests_stat_label">Özellik Kategorisi</string>
+    <string name="quests_reminder_label">Günlük Hatırlatıcı</string>
+    <string name="quests_reminder_none">Kapalı</string>
+    <string name="quests_reminder_pick">Saat Seç</string>
+    <string name="quests_create_cta">Görevi Ekle</string>
+    <string name="quests_delete_title">Görev Silinsin mi?</string>
+    <string name="quests_delete_body">\"%1$s\" görevini silmek istediğine emin misin?</string>
+    <string name="quests_reward_toast">+%1$d XP · +%2$d Altın · +%3$d %4$s</string>
+    <string name="quests_reverted_toast">Görev işareti kaldırıldı ve ödül geri alındı.</string>
+
+    <!-- Seviye Atlama ve Pro Pencereleri -->
+    <string name="level_up_badge">SEVİYE ATLADIN!</string>
+    <string name="level_up_title">Seviye %1$d oldun</string>
+    <string name="level_up_subtitle">İstikrarın karşılığını verdi. +%2$d HP yenilendi!</string>
+    <string name="level_up_continue">Devam Et</string>
+
+    <string name="pro_dialog_badge">GRINDLY PRO</string>
+    <string name="pro_dialog_limit_title">Ücretsiz Günlük Alışkanlık Sınırı Doldu</string>
+    <string name="pro_dialog_limit_subtitle">Ücretsiz sürümde aynı anda en fazla 5 aktif Günlük Alışkanlık ekleyebilirsin. Sınırsız alışkanlık ve RPG güçlendirmeleri için Grindly Pro\'ya geç.</string>
+    <string name="pro_dialog_unlock_title">Grindly Pro\'nun Kilidini Aç</string>
+    <string name="pro_dialog_unlock_subtitle">Sınırsız alışkanlıklar, animasyonlu çerçeveler, gelişmiş raporlar ve hafta sonu 2x XP ile daha hızlı seviye atla.</string>
+    <string name="pro_perk_1">Sınırsız Günlük Alışkanlık (Ücretsiz sürümde 5 adet)</string>
+    <string name="pro_perk_2">Özel Koyu Temalar ve Animasyonlu Avatar Çerçeveleri</string>
+    <string name="pro_perk_3">Gelişmiş Haftalık ve Aylık RPG İstatistik Raporları</string>
+    <string name="pro_perk_4">Hafta Sonu 2 Kat XP Desteği ve Çoklu Cihaz Bulut Senkronizasyonu</string>
+    <string name="pro_dialog_cta">Grindly Pro\'yu İncele</string>
+
+    <!-- Sekme 2: Odaklanma Arenası -->
+    <string name="focus_title">Odaklanma Arenası</string>
+    <string name="focus_subtitle">Derin çalışma ile XP, Altın ve FOC özelliği kazan</string>
+    <string name="focus_lock_badge">Odak Kilidi Aktif</string>
+    <string name="focus_ready_status">Odaklanmaya Hazır</string>
+    <string name="focus_running_status">Derin Odak Devam Ediyor</string>
+    <string name="focus_paused_status">Duraklatıldı</string>
+    <string name="focus_reward_preview_title">Tamamlama Ödülü</string>
+    <string name="focus_start_cta">Odak Seansını Başlat</string>
+    <string name="focus_pause_cta">Duraklat</string>
+    <string name="focus_resume_cta">Devam Et</string>
+    <string name="focus_give_up_cta">Seansı Bitir</string>
+    <string name="focus_lock_dialog_title">Odak Seansından Çıkılsın mı?</string>
+    <string name="focus_lock_dialog_body">Odak Kilidi aktif. Şimdi çıkarsan bu seanstan kazanacağın +%1$d XP, +%2$d Altın ve +%3$d FOC ödülü yanacak.</string>
+    <string name="focus_lock_stay">Odakta Kal</string>
+    <string name="focus_lock_forfeit">Ödülü Yak ve Çık</string>
+    <string name="focus_complete_title">Odak Seansı Tamamlandı!</string>
+    <string name="focus_complete_body">%1$d dakika boyunca odaklandın; +%2$d XP, +%3$d Altın ve +%4$d FOC kazandın.</string>
+    <string name="focus_total_time">Toplam Odak Süresi: %1$d dk</string>
+    <string name="focus_recent_title">Son Seanslar</string>
+    <string name="focus_recent_empty">Henüz tamamlanmış odak seansı yok. Bir süre seçip ilk seansını başlat.</string>
+    <string name="focus_session_row">%1$d dk seans</string>
+
+    <!-- Sekme 3: Kahraman Profili ve Analizler -->
+    <string name="profile_title">Kahraman Profili</string>
+    <string name="profile_stats_title">Özellik Dağılımı</string>
+    <string name="profile_heatmap_title">30 Günlük İstikrar Isı Haritası</string>
+    <string name="profile_heatmap_active_days">Son 30 günde %1$d aktif gün</string>
+    <string name="profile_heatmap_less">Az</string>
+    <string name="profile_heatmap_more">Çok</string>
+    <string name="profile_analytics_title">RPG İstatistik Raporu</string>
+    <string name="profile_analytics_7d">Son 7 Gün</string>
+    <string name="profile_analytics_30d">Son 30 Gün</string>
+    <string name="profile_analytics_quests">Görev</string>
+    <string name="profile_analytics_focus_min">Odak dk</string>
+    <string name="profile_analytics_xp">Kazanılan XP</string>
+    <string name="profile_analytics_pro_lock">Detaylı 30 günlük RPG raporlarını Grindly Pro ile aç</string>
+    <string name="profile_cosmetics_title">Kuşanılan Kozmetikler</string>
+    <string name="profile_titles_label">Açılan Unvanlar</string>
+    <string name="profile_frames_label">Açılan Avatar Çerçeveleri</string>
+    <string name="profile_account_title">Hesap ve Bulut Senkronizasyonu</string>
+    <string name="profile_guest_status">Çevrimdışı Misafir Modu (Yerel Room DB)</string>
+    <string name="profile_cloud_status">Bağlı Hesap: %1$s</string>
+    <string name="profile_last_sync">Son bulut yedekleme: %1$s</string>
+    <string name="profile_never_synced">Henüz buluta yedeklenmedi</string>
+    <string name="profile_link_cta">Hesap Bağla (İlerlemeyi Koru)</string>
+    <string name="profile_sync_cta">Şimdi Buluta Yedekle</string>
+    <string name="profile_sync_success">Bulut senkronizasyonu başarıyla tamamlandı.</string>
+    <string name="profile_sync_unavailable">Firebase henüz yapılandırılmadı (bulut senkronizasyonu için google-services.json ekle).</string>
+    <string name="profile_sign_out_cta">Çıkış Yap</string>
+    <string name="profile_sign_out_confirm_title">Çıkış Yapılsın mı?</string>
+    <string name="profile_sign_out_confirm_body">Giriş ekranına yönlendirileceksin. Yerel verilerin bu cihazda saklanmaya devam eder.</string>
+    <string name="profile_delete_account_cta">Hesabı ve Verileri Kalıcı Olarak Sil</string>
+    <string name="profile_delete_confirm_title">Hesap ve Tüm Veriler Silinsin mi?</string>
+    <string name="profile_delete_confirm_body">Kahramanın, görevlerin, odak geçmişin ve bulut yedeğin kalıcı olarak silinir. Bu işlem geri alınamaz.</string>
+    <string name="profile_delete_confirm_cta">Kalıcı Olarak Sil</string>
+    <string name="profile_delete_reauth_required">Güvenlik gereği bulut hesabını silmeden önce çıkış yapıp yeniden giriş yapmalısın.</string>
+    <string name="profile_best_streak">Rekor: %1$d g</string>
+    <string name="profile_shields_held">%1$d kalkan</string>
+
+    <!-- Sekme 4: Mağaza ve Grindly Pro -->
+    <string name="shop_title">Altın Hanı</string>
+    <string name="shop_subtitle">Kazandığın Altınlarla iksir, kalkan, unvan ve çerçeve al</string>
+    <string name="shop_section_consumables">Han Erzakları</string>
+    <string name="shop_section_titles">Açılabilir Unvanlar</string>
+    <string name="shop_section_frames">Avatar Çerçeveleri</string>
+    <string name="shop_buy_cta">%1$d Altın</string>
+    <string name="shop_owned">Sahipsin</string>
+    <string name="shop_equipped">Kuşanıldı</string>
+    <string name="shop_equip">Kuşan</string>
+    <string name="shop_pro_only">PRO</string>
+
+    <string name="shop_item_potion_hp_name">Can İksiri (+30 HP)</string>
+    <string name="shop_item_potion_hp_desc">Maksimum canına kadar anında +30 HP yeniler.</string>
+    <string name="shop_item_streak_shield_name">Seri Kalkanı</string>
+    <string name="shop_item_streak_shield_desc">1 kaçırılan günde serini otomatik olarak korur.</string>
+    <string name="shop_item_title_shadow_monk_desc">Sessiz ve kesintisiz günlük disiplin kahramanlarına özel.</string>
+    <string name="shop_item_title_iron_will_desc">Zinciri hiç kırmayan demir iradeli savaşçılar için.</string>
+    <string name="shop_item_title_code_mage_desc">Derin odak, üretim ve zeka ustalarının unvanı.</string>
+    <string name="shop_item_title_obsidian_lord_desc">Grindly Pro kahramanlarına özel efsanevi unvan.</string>
+    <string name="shop_item_frame_emerald_desc">Avatarının etrafında zarif zümrüt adaçayı çerçevesi.</string>
+    <string name="shop_item_frame_gilded_desc">Tecrübeli maceracılar için sıcak altın armalı çerçeve.</string>
+    <string name="shop_item_frame_mystic_pulse_desc">Animasyonlu mistik indigo nabız çerçevesi (Grindly Pro).</string>
+    <string name="shop_item_frame_obsidian_crown_desc">Animasyonlu kraliyet altın ve indigo çerçeve (Grindly Pro).</string>
+
+    <string name="shop_msg_purchased">%1$s satın alındı!</string>
+    <string name="shop_msg_insufficient_gold">Yeterli Altının yok! Görev veya odak seansı tamamlayarak kazanabilirsin.</string>
+    <string name="shop_msg_full_hp">Canın zaten dolu (100/100).</string>
+    <string name="shop_msg_already_owned">Bu ürüne zaten sahipsin.</string>
+    <string name="shop_msg_pro_required">Bu ürün için Grindly Pro gerekir.</string>
+    <string name="shop_msg_equipped">%1$s kuşanıldı!</string>
+
+    <string name="shop_pro_card_title">Grindly Pro</string>
+    <string name="shop_pro_card_subtitle">RPG alışkanlık yolculuğunu hızlandır</string>
+    <string name="shop_pro_active_banner">Kahramanında Grindly Pro Aktif</string>
+    <string name="shop_pro_monthly_title">Aylık</string>
+    <string name="shop_pro_monthly_price">₺149,99 / ay</string>
+    <string name="shop_pro_yearly_title">Yıllık</string>
+    <string name="shop_pro_yearly_price">₺1.199,99 / yıl</string>
+    <string name="shop_pro_save_badge">%33 TASARRUF</string>
+    <string name="shop_pro_subscribe_cta">Grindly Pro ile Devam Et</string>
+    <string name="shop_pro_restore_cta">Satın Almaları Geri Yükle</string>
+    <string name="shop_pro_test_badge">TEST MODU</string>
+    <string name="shop_pro_test_switch_free">Test Modu: Ücretsiz Sürüme Dön</string>
+    <string name="shop_pro_msg_activated">Grindly Pro aktif! Sınırsız alışkanlık, animasyonlu çerçeveler, 30 günlük analiz ve hafta sonu 2x XP açıldı.</string>
+    <string name="shop_pro_msg_restored">Grindly Pro aboneliği geri yüklendi!</string>
+    <string name="shop_pro_msg_restore_empty">Geri yüklenecek aktif Grindly Pro aboneliği bulunamadı.</string>
+    <string name="shop_pro_msg_deactivated">Test Pro kapatıldı. Ücretsiz sürüme dönüldü.</string>
+
+    <!-- Bildirimler ve WorkManager -->
+    <string name="notif_channel_midnight_name">Günlük RPG Özeti</string>
+    <string name="notif_channel_midnight_desc">Gece yarısı alışkanlık sıfırlama, HP kesintisi ve Seri Kalkanı bildirimleri</string>
+    <string name="notif_channel_reminder_name">Görev Hatırlatıcıları</string>
+    <string name="notif_channel_reminder_desc">Alışkanlık ve görevlerin için planlanan günlük hatırlatmalar</string>
+    <string name="notif_midnight_damage_title">Gece Yarısı Sıfırlaması: -%1$d HP</string>
+    <string name="notif_midnight_damage_body">Dün %1$d günlük alışkanlığı kaçırdın (-%2$d HP). Kalan HP: %3$d. Bugün yeni görevler seni bekliyor!</string>
+    <string name="notif_midnight_ko_title">Kahraman Düştü — 50 HP ile Yenilendi</string>
+    <string name="notif_midnight_ko_body">HP değerin 0\'a indi. Seviye %1$d korundu, mevcut XP sıfırlandı ve HP 50 olarak yenilendi. Bugün yeniden başla!</string>
+    <string name="notif_midnight_shield_title">Seri Kalkanı Devreye Girdi!</string>
+    <string name="notif_midnight_shield_body">Bir Seri Kalkanı dün kaçırdığın günde %1$d günlük serini başarıyla korudu.</string>
+    <string name="notif_reminder_title">Grindly Görev Hatırlatıcısı</string>
+    <string name="notif_reminder_daily_body">HP\'ni koru! Bugünkü günlük alışkanlığını tamamla: %1$s</string>
+    <string name="notif_reminder_onetime_body">XP ve Altın kazanmaya hazır mısın? Tamamla: %1$s</string>
+
+    <!-- Tema Önizleme (Aşama 1) -->
+    <string name="showcase_header_badge">MIDNIGHT OBSIDIAN RPG</string>
+    <string name="showcase_hero_sample_name">Kod Savaşçısı</string>
+    <string name="showcase_interactive_title">Etkileşimli Tema Önizlemesi</string>
+    <string name="showcase_interactive_subtitle">Göz yormayan arduvaz yüzeyler, sabit rakamlar ve yay animasyonları</string>
+    <string name="showcase_gain_xp">+30 XP</string>
+    <string name="showcase_take_damage">-15 HP</string>
+    <string name="showcase_heal_potion">+30 HP İksir</string>
+    <string name="showcase_stats_section">Karakter Özellikleri</string>
+    <string name="showcase_badges_section">Zorluk ve Ödüller</string>
+    <string name="showcase_timer_section">Sabit Genişlikli Rakamlar (tnum)</string>
+    <string name="showcase_firebase_connected">Firebase Bağlı</string>
+    <string name="showcase_firebase_offline">Çevrimdışı / Misafir Hazır</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Monochrome Grindly checkmark-G ribbon + 4-point spark for Android 13+ themed icons & status bar -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M29,56 L38.5,70.5 C40,72.8 43.2,72.8 44.8,70.6 L55.5,54 C57.2,51.4 60,49.8 63.1,49.8 L69.5,49.8 C74.8,49.8 78.8,45.5 78.8,40.2 L78.8,36.5 L71.2,36.5 L71.2,39.8 C71.2,41.6 69.8,42.8 68,42.8 L62.5,42.8 C57,42.8 52,45.6 49,50.2 L41.5,61.6 L36.5,54 L29,56 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M56.5,56.5 L78.5,56.5 L78.5,61.8 C78.5,73.8 68.7,83.2 56.5,83.2 C49.4,83.2 43,80 38.8,74.8 L44.3,69.6 C47.2,73.5 51.6,75.8 56.5,75.8 C64.2,75.8 70.4,70.2 71.1,63 L56.5,63 L56.5,56.5 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M75,20.5 L77.2,26.3 L83,28.5 L77.2,30.7 L75,36.5 L72.8,30.7 L67,28.5 L72.8,26.3 Z" />
+</vector>

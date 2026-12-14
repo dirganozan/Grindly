@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_bg">#FF12151C</color>
+    <color name="obsidian_surface">#FF1B202B</color>
+    <color name="obsidian_elevated">#FF242B38</color>
+    <color name="obsidian_primary">#FF7C6FF6</color>
+    <color name="obsidian_gold">#FFEAB308</color>
+    <color name="obsidian_gold_soft">#FFD4A338</color>
+    <color name="obsidian_xp">#FF34D399</color>
+    <color name="obsidian_hp">#FFF87171</color>
+    <color name="obsidian_text_primary">#FFF1F5F9</color>
+    <color name="obsidian_text_secondary">#FF94A3B8</color>
+    <color name="obsidian_border">#FF2E3748</color>
+</resources>

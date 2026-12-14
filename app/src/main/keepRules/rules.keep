@@ -1,0 +1,21 @@
+# R8 / ProGuard keep rules for Grindly release builds
+
+# Keep kotlinx.serialization Navigation routes and generated serializers
+-keepattributes *Annotation*, InnerClasses
+-keepclassmembers class kotlinx.serialization.json.** {
+    *** Companion;
+}
+-keepclasseswithmembers class kotlinx.serialization.json.** {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keep,includedescriptorclasses class com.yazilim.grindly.ui.navigation.**$$serializer { *; }
+-keepclassmembers class com.yazilim.grindly.ui.navigation.** {
+    *** Companion;
+}
+-keepclasseswithmembers class com.yazilim.grindly.ui.navigation.** {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+
+# Keep Room entities and enums referenced by converters
+-keep class com.yazilim.grindly.data.local.entity.** { *; }
+-keep class com.yazilim.grindly.domain.model.** { *; }
